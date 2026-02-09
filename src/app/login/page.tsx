@@ -42,17 +42,7 @@ export default function LoginPage() {
       if (result?.error) {
         // Handle explicit credentials vs other errors
         if (result.error === "CredentialsSignin") {
-            throw new Error("Invalid email or password");
-        }
-        if (result.error === "UNVERIFIED") {
-            // Trigger OTP send before redirecting
-            await fetch('/api/auth/otp/send', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: data.email }),
-            });
-            router.push(`/verify-email?email=${encodeURIComponent(data.email)}`);
-            return;
+          throw new Error("Invalid email or password");
         }
         throw new Error(result.error);
       }
@@ -62,7 +52,7 @@ export default function LoginPage() {
     } catch (err: any) {
       setError(err.message);
     } finally {
-        setIsLoading(false);
+      setIsLoading(false);
     }
   };
 
@@ -70,20 +60,20 @@ export default function LoginPage() {
     <div className="min-h-screen grid lg:grid-cols-2">
       {/* Left Side - Visual */}
       <div className="hidden lg:flex relative bg-gameon-blue-900 items-center justify-center p-12 overflow-hidden">
-         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
-         <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-sky-500/20 rounded-full blur-3xl pointer-events-none" />
-         <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
-         
-         <div className="relative z-10 max-w-lg text-center text-white space-y-8">
-             <h2 className="text-4xl font-bold tracking-tight">Welcome Back</h2>
-             <p className="text-lg text-slate-200 leading-relaxed">
-               "The connections I've made on The GameOn Co. have opened doors I didn't know existed. It's an essential tool for any serious athlete."
-             </p>
-             <div>
-                <div className="font-bold text-lg">Marcus Trent</div>
-                <div className="text-sky-300">Pro Basketball Player</div>
-             </div>
-         </div>
+        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+        <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-sky-500/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 max-w-lg text-center text-white space-y-8">
+          <h2 className="text-4xl font-bold tracking-tight">Welcome Back</h2>
+          <p className="text-lg text-slate-200 leading-relaxed">
+            "The connections I've made on The GameOn Co. have opened doors I didn't know existed. It's an essential tool for any serious athlete."
+          </p>
+          <div>
+            <div className="font-bold text-lg">Marcus Trent</div>
+            <div className="text-sky-300">Pro Basketball Player</div>
+          </div>
+        </div>
       </div>
 
       {/* Right Side - Form */}
@@ -154,7 +144,7 @@ export default function LoginPage() {
               )}
               {isLoading ? "Logging in..." : "Log In"}
             </button>
-            
+
             <p className="text-center text-sm text-slate-600 dark:text-slate-400">
               Don't have an account?{" "}
               <Link

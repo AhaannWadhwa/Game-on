@@ -32,16 +32,13 @@ export const authOptions = {
                     throw new Error("Invalid credentials");
                 }
 
-                if (!user.emailVerified) {
-                    throw new Error("UNVERIFIED");
-                }
-
                 return {
                     id: user.id,
                     name: user.name,
                     email: user.email,
                     role: user.role,
                     image: user.image,
+                    onboardingCompleted: user.onboardingCompleted,
                 };
             },
         }),

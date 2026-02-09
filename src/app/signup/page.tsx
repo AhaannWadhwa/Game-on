@@ -48,14 +48,8 @@ export default function SignupPage() {
         throw new Error(result.message || "Registration failed");
       }
 
-      // Trigger OTP email
-      await fetch('/api/auth/otp/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: data.email }),
-      });
-
-      router.push(`/verify-email?email=${encodeURIComponent(data.email)}`);
+      // Success - redirect to dashboard
+      router.push("/dashboard");
       router.refresh();
     } catch (err: any) {
       setError(err.message);
@@ -162,7 +156,7 @@ export default function SignupPage() {
               )}
               {isLoading ? "Creating Account..." : "Sign Up"}
             </button>
-            
+
             <p className="text-center text-sm text-slate-600 dark:text-slate-400">
               Already have an account?{" "}
               <Link
@@ -178,22 +172,22 @@ export default function SignupPage() {
 
       {/* Right Side - Visual */}
       <div className="hidden lg:flex relative bg-slate-900 items-center justify-center p-12 overflow-hidden">
-         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
-         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
-         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gameon-blue-500/20 rounded-full blur-3xl pointer-events-none" />
-         
-         <div className="relative z-10 max-w-lg text-center text-white space-y-8">
-             <div className="h-20 w-20 bg-white/10 backdrop-blur-md rounded-2xl mx-auto flex items-center justify-center border border-white/20">
-                <span className="text-4xl">🏆</span>
-             </div>
-             <blockquote className="text-2xl font-medium leading-relaxed">
-               "The GameOn Co. has completely transformed how we scout talent. The verified stats and video integration make it effortless."
-             </blockquote>
-             <div>
-                <div className="font-bold text-lg">Sarah Johnson</div>
-                <div className="text-slate-400">Director of Scouting, Elite FC</div>
-             </div>
-         </div>
+        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gameon-blue-500/20 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 max-w-lg text-center text-white space-y-8">
+          <div className="h-20 w-20 bg-white/10 backdrop-blur-md rounded-2xl mx-auto flex items-center justify-center border border-white/20">
+            <span className="text-4xl">🏆</span>
+          </div>
+          <blockquote className="text-2xl font-medium leading-relaxed">
+            "The GameOn Co. has completely transformed how we scout talent. The verified stats and video integration make it effortless."
+          </blockquote>
+          <div>
+            <div className="font-bold text-lg">Sarah Johnson</div>
+            <div className="text-slate-400">Director of Scouting, Elite FC</div>
+          </div>
+        </div>
       </div>
     </div>
   );
